@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cloud Self-Service Portal — Autonomous QA &amp; Verification Dashboard</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .container { max-width: 1220px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #0c4a6e, #1e293b);
+    border: 1px solid #0284c7;
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+  }
+  .header h1 { margin: 0 0 6px 0; font-size: 22px; color: #ffffff; }
+  .header p { margin: 0; color: #cbd5e1; font-size: 14px; }
+  .meta-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .pill {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid #38bdf8;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    color: #e0f2fe;
+  }
+  .gauges {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .gauge-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+  }
+  .gauge-label { margin-top: 8px; font-weight: 600; font-size: 13.5px; color: #e2e8f0; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .stat-card .k { color: var(--muted); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .stat-card .v { font-size: 24px; font-weight: 700; margin-top: 4px; color: var(--accent); }
+  .stat-card .sub { font-size: 12.5px; color: #cbd5e1; margin-top: 4px; }
+  .section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 22px;
+  }
+  .section h2 { margin: 0 0 14px 0; font-size: 16.5px; color: #7dd3fc; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left;
+    padding: 10px 10px;
+    background: #0f172a;
+    color: #93c5fd;
+    border-bottom: 2px solid var(--border);
+  }
+  td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 12px;
+    background: #0f172a;
+    padding: 2px 5px;
+    border-radius: 4px;
+    color: #e2e8f0;
+  }
+  pre {
+    background: #0b1120;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    overflow-x: auto;
+    font-size: 12px;
+    color: #bbf7d0;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .badge.pass { background: rgba(34, 197, 94, 0.18); color: #4ade80; border: 1px solid #22c55e; }
+  .badge.warn { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid #f59e0b; }
+  .badge.fail { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid #ef4444; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>AST-Guided Dead-Code Elimination, Mutation Verification &amp; Stateful Fuzzing QA Dashboard</h1>
+    <p>NIC Cloud Technology Problem Statement-1 (<code>service.cloud.gov.in</code>) — Abdul Razzaq (ID: 326271, B.Tech CSE Cloud Computing, LPU)</p>
+    <div class="meta-pills">
+      <span class="pill">Generated: 2026-11-26 22:23:37</span>
+      <span class="pill">Tests Passing: 264</span>
+      <span class="pill">AST Dead Code in Production: 0 Findings</span>
+      <span class="pill">OpenAPI Drift: 0 Live Drifts (Probe Caught 3)</span>
+    </div>
+  </div>
+
+  <div class="gauges">
+    
+    <div class="gauge-card">
+      <svg width="116" height="116" viewBox="0 0 116 116">
+        <circle cx="58" cy="58" r="44" fill="none" stroke="#1e293b" stroke-width="10"/>
+        <circle cx="58" cy="58" r="44" fill="none" stroke="#22c55e" stroke-width="10"
+                stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="0.00"
+                transform="rotate(-90 58 58)"/>
+        <text x="58" y="63" text-anchor="middle" font-size="18" font-weight="700" fill="#f8fafc">100.0%</text>
+      </svg>
+      <div class="gauge-label">Combined Coverage (535/535 Stmts)</div>
+    </div>
+    
+    
+    <div class="gauge-card">
+      <svg width="116" height="116" viewBox="0 0 116 116">
+        <circle cx="58" cy="58" r="44" fill="none" stroke="#1e293b" stroke-width="10"/>
+        <circle cx="58" cy="58" r="44" fill="none" stroke="#38bdf8" stroke-width="10"
+                stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="0.00"
+                transform="rotate(-90 58 58)"/>
+        <text x="58" y="63" text-anchor="middle" font-size="18" font-weight="700" fill="#f8fafc">100.0%</text>
+      </svg>
+      <div class="gauge-label">Branch Coverage (122/122 Branches)</div>
+    </div>
+    
+    
+    <div class="gauge-card">
+      <svg width="116" height="116" viewBox="0 0 116 116">
+        <circle cx="58" cy="58" r="44" fill="none" stroke="#1e293b" stroke-width="10"/>
+        <circle cx="58" cy="58" r="44" fill="none" stroke="#a855f7" stroke-width="10"
+                stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="0.00"
+                transform="rotate(-90 58 58)"/>
+        <text x="58" y="63" text-anchor="middle" font-size="18" font-weight="700" fill="#f8fafc">100.0%</text>
+      </svg>
+      <div class="gauge-label">Mutation Kill Score (70/70 Killed)</div>
+    </div>
+    
+    
+    <div class="gauge-card">
+      <svg width="116" height="116" viewBox="0 0 116 116">
+        <circle cx="58" cy="58" r="44" fill="none" stroke="#1e293b" stroke-width="10"/>
+        <circle cx="58" cy="58" r="44" fill="none" stroke="#f59e0b" stroke-width="10"
+                stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="0.00"
+                transform="rotate(-90 58 58)"/>
+        <text x="58" y="63" text-anchor="middle" font-size="18" font-weight="700" fill="#f8fafc">100.0%</text>
+      </svg>
+      <div class="gauge-label">Chaos Rollback Gate (6/6 Passed)</div>
+    </div>
+    
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="k">Total Automated Tests</div>
+      <div class="v">264</div>
+      <div class="sub">Module + Class/Method + Parametrized Function + Hypothesis Fuzz + Chaos/Drift</div>
+    </div>
+    <div class="stat-card">
+      <div class="k">Mutation Analysis Scope</div>
+      <div class="v">70 / 70</div>
+      <div class="sub">Stratified across 70 AST mutation candidates</div>
+    </div>
+    <div class="stat-card">
+      <div class="k">AST Dead-Code Benchmark</div>
+      <div class="v">5 Caught</div>
+      <div class="sub">Pruned 17 &rarr; 5 lines with valid AST patch</div>
+    </div>
+    <div class="stat-card">
+      <div class="k">OpenAPI Contract Drift Gate</div>
+      <div class="v">11 Routes / 12 Models</div>
+      <div class="sub">Live drifts: 0 | Mutated probe drifts caught: 3</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>1. Module Coverage Breakdown (<code>coverage.json</code>)</h2>
+    <table>
+      <thead><tr><th>Module</th><th>Statements</th><th>Missed Lines</th><th>Branches</th><th>Missed Branches</th><th>Coverage</th></tr></thead>
+      <tbody><tr><td><code>app\__init__.py</code></td><td>39</td><td>0</td><td>2</td><td>0</td><td><span class='badge pass'>100%</span></td></tr><tr><td><code>app\models.py</code></td><td>15</td><td>0</td><td>0</td><td>0</td><td><span class='badge pass'>100%</span></td></tr><tr><td><code>app\resources.py</code></td><td>147</td><td>0</td><td>6</td><td>0</td><td><span class='badge pass'>100%</span></td></tr><tr><td><code>app\services.py</code></td><td>265</td><td>0</td><td>70</td><td>0</td><td><span class='badge pass'>100%</span></td></tr><tr><td><code>app\validators.py</code></td><td>69</td><td>0</td><td>44</td><td>0</td><td><span class='badge pass'>100%</span></td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>2. Chaos Fault-Injection &amp; Quota Rollback Verification</h2>
+    <table>
+      <thead><tr><th>ID</th><th>Target Service Method</th><th>Injected Fault</th><th>Invariant Verified</th><th>Status</th></tr></thead>
+      <tbody><tr><td><code>CHAOS-01</code></td><td><code>ComputeProvisioningService.create_vm</code></td><td>ConnectionError (KVM libvirt reset)</td><td>UpstreamHypervisorError (502), zero orphaned VMs, full vCPU/RAM rollback</td><td><span class='badge pass'>PASS</span></td></tr><tr><td><code>CHAOS-02</code></td><td><code>ComputeProvisioningService.resize_vm</code></td><td>TimeoutError during resize RPC</td><td>UpstreamHypervisorError (502), VM specs unchanged, quota restored</td><td><span class='badge pass'>PASS</span></td></tr><tr><td><code>CHAOS-03</code></td><td><code>VolumeStorageService.create_volume</code></td><td>ConnectionError (Ceph storage array unreachable)</td><td>UpstreamHypervisorError (502), zero orphaned volumes, storage quota rolled back</td><td><span class='badge pass'>PASS</span></td></tr><tr><td><code>CHAOS-04</code></td><td><code>VolumeStorageService.attach_volume</code></td><td>RuntimeError (iSCSI multipath failure)</td><td>UpstreamHypervisorError (502), volume remains &#x27;available&#x27; and detached</td><td><span class='badge pass'>PASS</span></td></tr><tr><td><code>CHAOS-05</code></td><td><code>NetworkSecurityService.add_rule</code></td><td>ConnectionError (SDN controller unreachable)</td><td>UpstreamHypervisorError (502), zero leaked firewall rules</td><td><span class='badge pass'>PASS</span></td></tr><tr><td><code>CHAOS-06</code></td><td><code>AuthTokenService.issue_token</code></td><td>TimeoutError (Identity provider timeout)</td><td>UpstreamHypervisorError (502), no partial token issued</td><td><span class='badge pass'>PASS</span></td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>3. AST + Coverage Dead-Code Elimination Diff Proof</h2>
+    <p style="color:#cbd5e1;font-size:13px;">Live scan of <code>app/</code> returned <strong>0</strong> remaining dead-code blocks. Below is the verified unified diff synthesized by <code>tools/dead_code_eliminator.py</code> against the injected dead-code benchmark:</p>
+    <pre>--- a/app/services_benchmark.py
++++ b/app/services_benchmark.py
+@@ -1,17 +1,5 @@
+ def active_helper(x: int) -&gt; int:
+-    if False:
+-        return -999
+     return x + 1
+ 
+-def _legacy_billing_estimator(vcpus: int, ram_gb: int, hours: int) -&gt; float:
+-    total = (vcpus * 0.05 + ram_gb * 0.01) * hours
+-    return round(total, 2)
+ 
+-def _strict_validate_with_fallback(value: str) -&gt; str:
+-    if value.isupper():
+-        return value
+-    raise ValueError(&quot;Invalid&quot;)
+-    return value.lower()
+ 
+-def _deprecated_route_prefix_builder(version: str, resource: str) -&gt; str:
+-    return f&quot;/api/{version}/{resource}&quot;
+</pre>
+  </div>
+
+  <div class="section">
+    <h2>4. AST Mutation Testing Results (<code>tools/mutation_tester.py</code>)</h2>
+    <table>
+      <thead><tr><th>Mutant ID</th><th>Location</th><th>Mutation Category</th><th>Operator Swap</th><th>Status</th><th>Caught By Test</th></tr></thead>
+      <tbody><tr><td><code>resources-M001</code></td><td><code>app/resources.py:38</code></td><td>http_status_code</td><td><code>401 &rarr; 200</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_modules.py::TestNamespaceRegistration::test_auth_namespace_registered</code></td></tr><tr><td><code>resources-M002</code></td><td><code>app/resources.py:39</code></td><td>http_status_code</td><td><code>409 &rarr; 200</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestMockedResourceClasses::test_vm_list_resource_get_post_mocked</code></td></tr><tr><td><code>resources-M003</code></td><td><code>app/resources.py:40</code></td><td>http_status_code</td><td><code>403 &rarr; 200</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_modules.py::TestGlobalErrorHandlers::test_403_error_via_unauthorized_role</code></td></tr><tr><td><code>resources-M004</code></td><td><code>app/resources.py:41</code></td><td>http_status_code</td><td><code>404 &rarr; 200</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestComputeEndpoints::test_get_vm_not_found</code></td></tr><tr><td><code>resources-M005</code></td><td><code>app/resources.py:42</code></td><td>http_status_code</td><td><code>400 &rarr; 200</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_modules.py::TestGlobalErrorHandlers::test_400_error_via_bad_quota_request</code></td></tr><tr><td><code>resources-M006</code></td><td><code>app/resources.py:43</code></td><td>http_status_code</td><td><code>502 &rarr; 200</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestMockedResourceClasses::test_auth_token_resource_post_200_401_400_502</code></td></tr><tr><td><code>resources-M007</code></td><td><code>app/resources.py:44</code></td><td>http_status_code</td><td><code>409 &rarr; 200</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestEndpointIntegrationFlows::test_vm_resize_running_returns_409</code></td></tr><tr><td><code>resources-M008</code></td><td><code>app/resources.py:134</code></td><td>http_status_code</td><td><code>201 &rarr; 400</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestComputeEndpoints::test_create_vm_endpoint</code></td></tr><tr><td><code>resources-M009</code></td><td><code>app/resources.py:211</code></td><td>http_status_code</td><td><code>201 &rarr; 400</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestStorageEndpoints::test_create_volume_endpoint</code></td></tr><tr><td><code>resources-M010</code></td><td><code>app/resources.py:296</code></td><td>http_status_code</td><td><code>201 &rarr; 400</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestNetworkEndpoints::test_create_rule_endpoint</code></td></tr><tr><td><code>services-M001</code></td><td><code>app/services.py:53</code></td><td>boolean_logic</td><td><code>or &rarr; and</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestAuthTokenService::test_issue_token_missing_fields</code></td></tr><tr><td><code>services-M002</code></td><td><code>app/services.py:74</code></td><td>boolean_logic</td><td><code>or &rarr; and</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_modules.py::TestNamespaceRegistration::test_auth_namespace_registered</code></td></tr><tr><td><code>services-M003</code></td><td><code>app/services.py:89</code></td><td>relational_boundary</td><td><code>not in &rarr; in</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestAuthTokenService::test_validate_token_success</code></td></tr><tr><td><code>services-M004</code></td><td><code>app/services.py:194</code></td><td>boolean_logic</td><td><code>or &rarr; and</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestComputeProvisioningService::test_create_vm_invalid_vcpus</code></td></tr><tr><td><code>services-M005</code></td><td><code>app/services.py:196</code></td><td>boolean_logic</td><td><code>or &rarr; and</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestComputeProvisioningService::test_create_vm_invalid_ram</code></td></tr><tr><td><code>services-M006</code></td><td><code>app/services.py:224</code></td><td>relational_boundary</td><td><code>not in &rarr; in</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestComputeProvisioningService::test_get_vm_success</code></td></tr><tr><td><code>services-M007</code></td><td><code>app/services.py:234</code></td><td>relational_boundary</td><td><code>!= &rarr; ==</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestComputeProvisioningService::test_resize_vm_success</code></td></tr><tr><td><code>services-M008</code></td><td><code>app/services.py:237</code></td><td>boolean_logic</td><td><code>or &rarr; and</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestComputeProvisioningService::test_resize_vm_invalid_vcpus</code></td></tr><tr><td><code>services-M009</code></td><td><code>app/services.py:239</code></td><td>boolean_logic</td><td><code>or &rarr; and</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestComputeProvisioningService::test_resize_vm_invalid_ram</code></td></tr><tr><td><code>services-M010</code></td><td><code>app/services.py:270</code></td><td>relational_boundary</td><td><code>not in &rarr; in</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestComputeProvisioningService::test_resize_vm_success</code></td></tr><tr><td><code>services-M011</code></td><td><code>app/services.py:273</code></td><td>relational_boundary</td><td><code>== &rarr; !=</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestComputeProvisioningService::test_resize_vm_success</code></td></tr><tr><td><code>services-M012</code></td><td><code>app/services.py:332</code></td><td>boolean_logic</td><td><code>or &rarr; and</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestVolumeStorageService::test_create_volume_invalid_size</code></td></tr><tr><td><code>services-M013</code></td><td><code>app/services.py:334</code></td><td>relational_boundary</td><td><code>not in &rarr; in</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestVolumeStorageService::test_create_volume_success</code></td></tr><tr><td><code>services-M014</code></td><td><code>app/services.py:362</code></td><td>relational_boundary</td><td><code>not in &rarr; in</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestVolumeStorageService::test_get_volume_success</code></td></tr><tr><td><code>services-M015</code></td><td><code>app/services.py:372</code></td><td>relational_boundary</td><td><code>!= &rarr; ==</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestVolumeStorageService::test_attach_volume_success</code></td></tr><tr><td><code>services-M016</code></td><td><code>app/services.py:387</code></td><td>relational_boundary</td><td><code>!= &rarr; ==</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestVolumeStorageService::test_detach_volume_success</code></td></tr><tr><td><code>services-M017</code></td><td><code>app/services.py:403</code></td><td>relational_boundary</td><td><code>== &rarr; !=</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestVolumeStorageService::test_delete_volume_success</code></td></tr><tr><td><code>services-M018</code></td><td><code>app/services.py:455</code></td><td>relational_boundary</td><td><code>not in &rarr; in</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestNetworkSecurityService::test_add_rule_success</code></td></tr><tr><td><code>services-M019</code></td><td><code>app/services.py:457</code></td><td>relational_boundary</td><td><code>not in &rarr; in</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestNetworkSecurityService::test_add_rule_success</code></td></tr><tr><td><code>services-M020</code></td><td><code>app/services.py:459</code></td><td>relational_boundary</td><td><code>not in &rarr; in</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestNetworkSecurityService::test_add_rule_success</code></td></tr><tr><td><code>services-M021</code></td><td><code>app/services.py:487</code></td><td>relational_boundary</td><td><code>not in &rarr; in</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestNetworkSecurityService::test_remove_rule_success</code></td></tr><tr><td><code>services-M022</code></td><td><code>app/services.py:74</code></td><td>relational_boundary</td><td><code>!= &rarr; ==</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestAuthTokenService::test_issue_token_success</code></td></tr><tr><td><code>services-M023</code></td><td><code>app/services.py:194</code></td><td>relational_boundary</td><td><code>&lt; &rarr; &lt;=</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestServiceBoundariesAndUpstreamFailures::test_compute_boundaries_min_and_max</code></td></tr><tr><td><code>services-M024</code></td><td><code>app/services.py:194</code></td><td>relational_boundary</td><td><code>&gt; &rarr; &gt;=</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestComputeProvisioningService::test_create_vm_quota_exceeded</code></td></tr><tr><td><code>services-M025</code></td><td><code>app/services.py:196</code></td><td>relational_boundary</td><td><code>&lt; &rarr; &lt;=</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestServiceBoundariesAndUpstreamFailures::test_compute_boundaries_min_and_max</code></td></tr><tr><td><code>services-M026</code></td><td><code>app/services.py:196</code></td><td>relational_boundary</td><td><code>&gt; &rarr; &gt;=</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestComputeProvisioningService::test_create_vm_quota_exceeded</code></td></tr><tr><td><code>services-M027</code></td><td><code>app/services.py:237</code></td><td>relational_boundary</td><td><code>&lt; &rarr; &lt;=</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestServiceBoundariesAndUpstreamFailures::test_compute_boundaries_min_and_max</code></td></tr><tr><td><code>services-M028</code></td><td><code>app/services.py:237</code></td><td>relational_boundary</td><td><code>&gt; &rarr; &gt;=</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestServiceBoundariesAndUpstreamFailures::test_compute_boundaries_min_and_max</code></td></tr><tr><td><code>services-M029</code></td><td><code>app/services.py:239</code></td><td>relational_boundary</td><td><code>&lt; &rarr; &lt;=</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestServiceBoundariesAndUpstreamFailures::test_compute_boundaries_min_and_max</code></td></tr><tr><td><code>services-M030</code></td><td><code>app/services.py:239</code></td><td>relational_boundary</td><td><code>&gt; &rarr; &gt;=</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestServiceBoundariesAndUpstreamFailures::test_compute_boundaries_min_and_max</code></td></tr><tr><td><code>services-M031</code></td><td><code>app/services.py:274</code></td><td>relational_boundary</td><td><code>== &rarr; !=</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestComputeProvisioningService::test_action_vm_start</code></td></tr><tr><td><code>services-M032</code></td><td><code>app/services.py:278</code></td><td>relational_boundary</td><td><code>== &rarr; !=</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestComputeProvisioningService::test_resize_vm_success</code></td></tr><tr><td><code>services-M033</code></td><td><code>app/services.py:332</code></td><td>relational_boundary</td><td><code>&lt; &rarr; &lt;=</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestServiceBoundariesAndUpstreamFailures::test_volume_boundaries_and_backend_failure_rollback</code></td></tr><tr><td><code>services-M034</code></td><td><code>app/services.py:332</code></td><td>relational_boundary</td><td><code>&gt; &rarr; &gt;=</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestServiceBoundariesAndUpstreamFailures::test_volume_boundaries_and_backend_failure_rollback</code></td></tr><tr><td><code>services-M035</code></td><td><code>app/services.py:159</code></td><td>arithmetic_operator</td><td><code>- &rarr; +</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestQuotaManager::test_release_reduces_usage</code></td></tr><tr><td><code>services-M036</code></td><td><code>app/services.py:279</code></td><td>relational_boundary</td><td><code>== &rarr; !=</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestComputeProvisioningService::test_resize_vm_success</code></td></tr><tr><td><code>services-M037</code></td><td><code>app/services.py:299</code></td><td>relational_boundary</td><td><code>== &rarr; !=</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestComputeProvisioningService::test_list_vms_filtered_by_dept</code></td></tr><tr><td><code>services-M038</code></td><td><code>app/services.py:421</code></td><td>relational_boundary</td><td><code>== &rarr; !=</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestVolumeStorageService::test_list_volumes_filtered</code></td></tr><tr><td><code>services-M039</code></td><td><code>app/services.py:501</code></td><td>relational_boundary</td><td><code>== &rarr; !=</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestNetworkSecurityService::test_list_rules_filtered</code></td></tr><tr><td><code>validators-M001</code></td><td><code>app/validators.py:78</code></td><td>return_boolean</td><td><code>True &rarr; False</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_functions.py::TestValidateCIDRBlock::test_valid_cidrs[10.0.0.0/8]</code></td></tr><tr><td><code>validators-M002</code></td><td><code>app/validators.py:30</code></td><td>boolean_logic</td><td><code>or &rarr; and</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_functions.py::TestValidateVMHostname::test_invalid_hostnames[ab-3-63</code></td></tr><tr><td><code>validators-M003</code></td><td><code>app/validators.py:41</code></td><td>relational_boundary</td><td><code>in &rarr; not in</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestComputeProvisioningService::test_create_vm_success</code></td></tr><tr><td><code>validators-M004</code></td><td><code>app/validators.py:75</code></td><td>boolean_logic</td><td><code>or &rarr; and</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_functions.py::TestValidateCIDRBlock::test_invalid_cidrs[10.0.0.0/33-Invalid</code></td></tr><tr><td><code>validators-M005</code></td><td><code>app/validators.py:135</code></td><td>boolean_logic</td><td><code>or &rarr; and</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_functions.py::TestCheckRBACPermission::test_non_string_role_raises</code></td></tr><tr><td><code>validators-M006</code></td><td><code>app/validators.py:148</code></td><td>relational_boundary</td><td><code>not in &rarr; in</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_modules.py::TestNamespaceRegistration::test_compute_namespace_registered</code></td></tr><tr><td><code>validators-M007</code></td><td><code>app/validators.py:150</code></td><td>relational_boundary</td><td><code>not in &rarr; in</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_modules.py::TestNamespaceRegistration::test_compute_namespace_registered</code></td></tr><tr><td><code>validators-M008</code></td><td><code>app/validators.py:153</code></td><td>relational_boundary</td><td><code>in &rarr; not in</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_modules.py::TestGlobalErrorHandlers::test_403_error_via_unauthorized_role</code></td></tr><tr><td><code>validators-M009</code></td><td><code>app/validators.py:154</code></td><td>return_boolean</td><td><code>True &rarr; False</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_functions.py::TestCheckRBACPermission::test_allowed_permissions[admin-create]</code></td></tr><tr><td><code>validators-M010</code></td><td><code>app/validators.py:30</code></td><td>relational_boundary</td><td><code>&lt; &rarr; &lt;=</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_functions.py::TestValidateVMHostname::test_valid_hostnames[abc-abc]</code></td></tr><tr><td><code>validators-M011</code></td><td><code>app/validators.py:30</code></td><td>relational_boundary</td><td><code>&gt; &rarr; &gt;=</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_functions.py::TestValidateVMHostname::test_valid_hostnames[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]</code></td></tr><tr><td><code>validators-M012</code></td><td><code>app/validators.py:72</code></td><td>boolean_logic</td><td><code>or &rarr; and</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_functions.py::TestValidateCIDRBlock::test_invalid_cidrs[256.0.0.0/8-Invalid</code></td></tr><tr><td><code>validators-M013</code></td><td><code>app/validators.py:75</code></td><td>relational_boundary</td><td><code>&lt; &rarr; &lt;=</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestNetworkSecurityService::test_remove_rule_success</code></td></tr><tr><td><code>validators-M014</code></td><td><code>app/validators.py:75</code></td><td>relational_boundary</td><td><code>&gt; &rarr; &gt;=</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_functions.py::TestValidateCIDRBlock::test_valid_cidrs[255.255.255.255/32]</code></td></tr><tr><td><code>validators-M015</code></td><td><code>app/validators.py:99</code></td><td>arithmetic_operator</td><td><code>- &rarr; +</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestQuotaManager::test_check_quota_within_limits</code></td></tr><tr><td><code>validators-M016</code></td><td><code>app/validators.py:114</code></td><td>arithmetic_operator</td><td><code>+ &rarr; -</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestQuotaManager::test_check_quota_within_limits</code></td></tr><tr><td><code>validators-M017</code></td><td><code>app/validators.py:116</code></td><td>relational_boundary</td><td><code>&gt; &rarr; &gt;=</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestServiceBoundariesAndUpstreamFailures::test_quota_exact_upper_boundary_succeeds</code></td></tr><tr><td><code>validators-M018</code></td><td><code>app/validators.py:72</code></td><td>relational_boundary</td><td><code>&lt; &rarr; &lt;=</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestNetworkSecurityService::test_add_rule_success</code></td></tr><tr><td><code>validators-M019</code></td><td><code>app/validators.py:72</code></td><td>relational_boundary</td><td><code>&gt; &rarr; &gt;=</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_functions.py::TestValidateCIDRBlock::test_valid_cidrs[255.255.255.255/32]</code></td></tr><tr><td><code>validators-M020</code></td><td><code>app/validators.py:103</code></td><td>boolean_logic</td><td><code>or &rarr; and</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_functions.py::TestCalculateResourceQuotaUsage::test_negative_values_raises</code></td></tr><tr><td><code>validators-M021</code></td><td><code>app/validators.py:103</code></td><td>relational_boundary</td><td><code>&lt; &rarr; &lt;=</code></td><td><span class='badge pass'>KILLED</span></td><td><code>tests/test_classes_methods.py::TestQuotaManager::test_check_quota_within_limits</code></td></tr></tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

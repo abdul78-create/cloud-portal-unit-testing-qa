@@ -1,0 +1,726 @@
+{
+  "total_candidates_discovered": 70,
+  "total_mutants_executed": 70,
+  "killed": 70,
+  "survived": 0,
+  "kill_score_pct": 100.0,
+  "by_file": {
+    "app/resources.py": {
+      "total": 10,
+      "killed": 10,
+      "survived": 0
+    },
+    "app/services.py": {
+      "total": 39,
+      "killed": 39,
+      "survived": 0
+    },
+    "app/validators.py": {
+      "total": 21,
+      "killed": 21,
+      "survived": 0
+    }
+  },
+  "mutants": [
+    {
+      "mutant_id": "resources-M001",
+      "file": "app/resources.py",
+      "line": 38,
+      "category": "http_status_code",
+      "before": "401",
+      "after": "200",
+      "status": "KILLED",
+      "failing_test": "tests/test_modules.py::TestNamespaceRegistration::test_auth_namespace_registered"
+    },
+    {
+      "mutant_id": "resources-M002",
+      "file": "app/resources.py",
+      "line": 39,
+      "category": "http_status_code",
+      "before": "409",
+      "after": "200",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestMockedResourceClasses::test_vm_list_resource_get_post_mocked"
+    },
+    {
+      "mutant_id": "resources-M003",
+      "file": "app/resources.py",
+      "line": 40,
+      "category": "http_status_code",
+      "before": "403",
+      "after": "200",
+      "status": "KILLED",
+      "failing_test": "tests/test_modules.py::TestGlobalErrorHandlers::test_403_error_via_unauthorized_role"
+    },
+    {
+      "mutant_id": "resources-M004",
+      "file": "app/resources.py",
+      "line": 41,
+      "category": "http_status_code",
+      "before": "404",
+      "after": "200",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestComputeEndpoints::test_get_vm_not_found"
+    },
+    {
+      "mutant_id": "resources-M005",
+      "file": "app/resources.py",
+      "line": 42,
+      "category": "http_status_code",
+      "before": "400",
+      "after": "200",
+      "status": "KILLED",
+      "failing_test": "tests/test_modules.py::TestGlobalErrorHandlers::test_400_error_via_bad_quota_request"
+    },
+    {
+      "mutant_id": "resources-M006",
+      "file": "app/resources.py",
+      "line": 43,
+      "category": "http_status_code",
+      "before": "502",
+      "after": "200",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestMockedResourceClasses::test_auth_token_resource_post_200_401_400_502"
+    },
+    {
+      "mutant_id": "resources-M007",
+      "file": "app/resources.py",
+      "line": 44,
+      "category": "http_status_code",
+      "before": "409",
+      "after": "200",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestEndpointIntegrationFlows::test_vm_resize_running_returns_409"
+    },
+    {
+      "mutant_id": "resources-M008",
+      "file": "app/resources.py",
+      "line": 134,
+      "category": "http_status_code",
+      "before": "201",
+      "after": "400",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestComputeEndpoints::test_create_vm_endpoint"
+    },
+    {
+      "mutant_id": "resources-M009",
+      "file": "app/resources.py",
+      "line": 211,
+      "category": "http_status_code",
+      "before": "201",
+      "after": "400",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestStorageEndpoints::test_create_volume_endpoint"
+    },
+    {
+      "mutant_id": "resources-M010",
+      "file": "app/resources.py",
+      "line": 296,
+      "category": "http_status_code",
+      "before": "201",
+      "after": "400",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestNetworkEndpoints::test_create_rule_endpoint"
+    },
+    {
+      "mutant_id": "services-M001",
+      "file": "app/services.py",
+      "line": 53,
+      "category": "boolean_logic",
+      "before": "or",
+      "after": "and",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestAuthTokenService::test_issue_token_missing_fields"
+    },
+    {
+      "mutant_id": "services-M002",
+      "file": "app/services.py",
+      "line": 74,
+      "category": "boolean_logic",
+      "before": "or",
+      "after": "and",
+      "status": "KILLED",
+      "failing_test": "tests/test_modules.py::TestNamespaceRegistration::test_auth_namespace_registered"
+    },
+    {
+      "mutant_id": "services-M003",
+      "file": "app/services.py",
+      "line": 89,
+      "category": "relational_boundary",
+      "before": "not in",
+      "after": "in",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestAuthTokenService::test_validate_token_success"
+    },
+    {
+      "mutant_id": "services-M004",
+      "file": "app/services.py",
+      "line": 194,
+      "category": "boolean_logic",
+      "before": "or",
+      "after": "and",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestComputeProvisioningService::test_create_vm_invalid_vcpus"
+    },
+    {
+      "mutant_id": "services-M005",
+      "file": "app/services.py",
+      "line": 196,
+      "category": "boolean_logic",
+      "before": "or",
+      "after": "and",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestComputeProvisioningService::test_create_vm_invalid_ram"
+    },
+    {
+      "mutant_id": "services-M006",
+      "file": "app/services.py",
+      "line": 224,
+      "category": "relational_boundary",
+      "before": "not in",
+      "after": "in",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestComputeProvisioningService::test_get_vm_success"
+    },
+    {
+      "mutant_id": "services-M007",
+      "file": "app/services.py",
+      "line": 234,
+      "category": "relational_boundary",
+      "before": "!=",
+      "after": "==",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestComputeProvisioningService::test_resize_vm_success"
+    },
+    {
+      "mutant_id": "services-M008",
+      "file": "app/services.py",
+      "line": 237,
+      "category": "boolean_logic",
+      "before": "or",
+      "after": "and",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestComputeProvisioningService::test_resize_vm_invalid_vcpus"
+    },
+    {
+      "mutant_id": "services-M009",
+      "file": "app/services.py",
+      "line": 239,
+      "category": "boolean_logic",
+      "before": "or",
+      "after": "and",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestComputeProvisioningService::test_resize_vm_invalid_ram"
+    },
+    {
+      "mutant_id": "services-M010",
+      "file": "app/services.py",
+      "line": 270,
+      "category": "relational_boundary",
+      "before": "not in",
+      "after": "in",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestComputeProvisioningService::test_resize_vm_success"
+    },
+    {
+      "mutant_id": "services-M011",
+      "file": "app/services.py",
+      "line": 273,
+      "category": "relational_boundary",
+      "before": "==",
+      "after": "!=",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestComputeProvisioningService::test_resize_vm_success"
+    },
+    {
+      "mutant_id": "services-M012",
+      "file": "app/services.py",
+      "line": 332,
+      "category": "boolean_logic",
+      "before": "or",
+      "after": "and",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestVolumeStorageService::test_create_volume_invalid_size"
+    },
+    {
+      "mutant_id": "services-M013",
+      "file": "app/services.py",
+      "line": 334,
+      "category": "relational_boundary",
+      "before": "not in",
+      "after": "in",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestVolumeStorageService::test_create_volume_success"
+    },
+    {
+      "mutant_id": "services-M014",
+      "file": "app/services.py",
+      "line": 362,
+      "category": "relational_boundary",
+      "before": "not in",
+      "after": "in",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestVolumeStorageService::test_get_volume_success"
+    },
+    {
+      "mutant_id": "services-M015",
+      "file": "app/services.py",
+      "line": 372,
+      "category": "relational_boundary",
+      "before": "!=",
+      "after": "==",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestVolumeStorageService::test_attach_volume_success"
+    },
+    {
+      "mutant_id": "services-M016",
+      "file": "app/services.py",
+      "line": 387,
+      "category": "relational_boundary",
+      "before": "!=",
+      "after": "==",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestVolumeStorageService::test_detach_volume_success"
+    },
+    {
+      "mutant_id": "services-M017",
+      "file": "app/services.py",
+      "line": 403,
+      "category": "relational_boundary",
+      "before": "==",
+      "after": "!=",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestVolumeStorageService::test_delete_volume_success"
+    },
+    {
+      "mutant_id": "services-M018",
+      "file": "app/services.py",
+      "line": 455,
+      "category": "relational_boundary",
+      "before": "not in",
+      "after": "in",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestNetworkSecurityService::test_add_rule_success"
+    },
+    {
+      "mutant_id": "services-M019",
+      "file": "app/services.py",
+      "line": 457,
+      "category": "relational_boundary",
+      "before": "not in",
+      "after": "in",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestNetworkSecurityService::test_add_rule_success"
+    },
+    {
+      "mutant_id": "services-M020",
+      "file": "app/services.py",
+      "line": 459,
+      "category": "relational_boundary",
+      "before": "not in",
+      "after": "in",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestNetworkSecurityService::test_add_rule_success"
+    },
+    {
+      "mutant_id": "services-M021",
+      "file": "app/services.py",
+      "line": 487,
+      "category": "relational_boundary",
+      "before": "not in",
+      "after": "in",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestNetworkSecurityService::test_remove_rule_success"
+    },
+    {
+      "mutant_id": "services-M022",
+      "file": "app/services.py",
+      "line": 74,
+      "category": "relational_boundary",
+      "before": "!=",
+      "after": "==",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestAuthTokenService::test_issue_token_success"
+    },
+    {
+      "mutant_id": "services-M023",
+      "file": "app/services.py",
+      "line": 194,
+      "category": "relational_boundary",
+      "before": "<",
+      "after": "<=",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestServiceBoundariesAndUpstreamFailures::test_compute_boundaries_min_and_max"
+    },
+    {
+      "mutant_id": "services-M024",
+      "file": "app/services.py",
+      "line": 194,
+      "category": "relational_boundary",
+      "before": ">",
+      "after": ">=",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestComputeProvisioningService::test_create_vm_quota_exceeded"
+    },
+    {
+      "mutant_id": "services-M025",
+      "file": "app/services.py",
+      "line": 196,
+      "category": "relational_boundary",
+      "before": "<",
+      "after": "<=",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestServiceBoundariesAndUpstreamFailures::test_compute_boundaries_min_and_max"
+    },
+    {
+      "mutant_id": "services-M026",
+      "file": "app/services.py",
+      "line": 196,
+      "category": "relational_boundary",
+      "before": ">",
+      "after": ">=",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestComputeProvisioningService::test_create_vm_quota_exceeded"
+    },
+    {
+      "mutant_id": "services-M027",
+      "file": "app/services.py",
+      "line": 237,
+      "category": "relational_boundary",
+      "before": "<",
+      "after": "<=",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestServiceBoundariesAndUpstreamFailures::test_compute_boundaries_min_and_max"
+    },
+    {
+      "mutant_id": "services-M028",
+      "file": "app/services.py",
+      "line": 237,
+      "category": "relational_boundary",
+      "before": ">",
+      "after": ">=",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestServiceBoundariesAndUpstreamFailures::test_compute_boundaries_min_and_max"
+    },
+    {
+      "mutant_id": "services-M029",
+      "file": "app/services.py",
+      "line": 239,
+      "category": "relational_boundary",
+      "before": "<",
+      "after": "<=",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestServiceBoundariesAndUpstreamFailures::test_compute_boundaries_min_and_max"
+    },
+    {
+      "mutant_id": "services-M030",
+      "file": "app/services.py",
+      "line": 239,
+      "category": "relational_boundary",
+      "before": ">",
+      "after": ">=",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestServiceBoundariesAndUpstreamFailures::test_compute_boundaries_min_and_max"
+    },
+    {
+      "mutant_id": "services-M031",
+      "file": "app/services.py",
+      "line": 274,
+      "category": "relational_boundary",
+      "before": "==",
+      "after": "!=",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestComputeProvisioningService::test_action_vm_start"
+    },
+    {
+      "mutant_id": "services-M032",
+      "file": "app/services.py",
+      "line": 278,
+      "category": "relational_boundary",
+      "before": "==",
+      "after": "!=",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestComputeProvisioningService::test_resize_vm_success"
+    },
+    {
+      "mutant_id": "services-M033",
+      "file": "app/services.py",
+      "line": 332,
+      "category": "relational_boundary",
+      "before": "<",
+      "after": "<=",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestServiceBoundariesAndUpstreamFailures::test_volume_boundaries_and_backend_failure_rollback"
+    },
+    {
+      "mutant_id": "services-M034",
+      "file": "app/services.py",
+      "line": 332,
+      "category": "relational_boundary",
+      "before": ">",
+      "after": ">=",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestServiceBoundariesAndUpstreamFailures::test_volume_boundaries_and_backend_failure_rollback"
+    },
+    {
+      "mutant_id": "services-M035",
+      "file": "app/services.py",
+      "line": 159,
+      "category": "arithmetic_operator",
+      "before": "-",
+      "after": "+",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestQuotaManager::test_release_reduces_usage"
+    },
+    {
+      "mutant_id": "services-M036",
+      "file": "app/services.py",
+      "line": 279,
+      "category": "relational_boundary",
+      "before": "==",
+      "after": "!=",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestComputeProvisioningService::test_resize_vm_success"
+    },
+    {
+      "mutant_id": "services-M037",
+      "file": "app/services.py",
+      "line": 299,
+      "category": "relational_boundary",
+      "before": "==",
+      "after": "!=",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestComputeProvisioningService::test_list_vms_filtered_by_dept"
+    },
+    {
+      "mutant_id": "services-M038",
+      "file": "app/services.py",
+      "line": 421,
+      "category": "relational_boundary",
+      "before": "==",
+      "after": "!=",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestVolumeStorageService::test_list_volumes_filtered"
+    },
+    {
+      "mutant_id": "services-M039",
+      "file": "app/services.py",
+      "line": 501,
+      "category": "relational_boundary",
+      "before": "==",
+      "after": "!=",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestNetworkSecurityService::test_list_rules_filtered"
+    },
+    {
+      "mutant_id": "validators-M001",
+      "file": "app/validators.py",
+      "line": 78,
+      "category": "return_boolean",
+      "before": "True",
+      "after": "False",
+      "status": "KILLED",
+      "failing_test": "tests/test_functions.py::TestValidateCIDRBlock::test_valid_cidrs[10.0.0.0/8]"
+    },
+    {
+      "mutant_id": "validators-M002",
+      "file": "app/validators.py",
+      "line": 30,
+      "category": "boolean_logic",
+      "before": "or",
+      "after": "and",
+      "status": "KILLED",
+      "failing_test": "tests/test_functions.py::TestValidateVMHostname::test_invalid_hostnames[ab-3-63"
+    },
+    {
+      "mutant_id": "validators-M003",
+      "file": "app/validators.py",
+      "line": 41,
+      "category": "relational_boundary",
+      "before": "in",
+      "after": "not in",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestComputeProvisioningService::test_create_vm_success"
+    },
+    {
+      "mutant_id": "validators-M004",
+      "file": "app/validators.py",
+      "line": 75,
+      "category": "boolean_logic",
+      "before": "or",
+      "after": "and",
+      "status": "KILLED",
+      "failing_test": "tests/test_functions.py::TestValidateCIDRBlock::test_invalid_cidrs[10.0.0.0/33-Invalid"
+    },
+    {
+      "mutant_id": "validators-M005",
+      "file": "app/validators.py",
+      "line": 135,
+      "category": "boolean_logic",
+      "before": "or",
+      "after": "and",
+      "status": "KILLED",
+      "failing_test": "tests/test_functions.py::TestCheckRBACPermission::test_non_string_role_raises"
+    },
+    {
+      "mutant_id": "validators-M006",
+      "file": "app/validators.py",
+      "line": 148,
+      "category": "relational_boundary",
+      "before": "not in",
+      "after": "in",
+      "status": "KILLED",
+      "failing_test": "tests/test_modules.py::TestNamespaceRegistration::test_compute_namespace_registered"
+    },
+    {
+      "mutant_id": "validators-M007",
+      "file": "app/validators.py",
+      "line": 150,
+      "category": "relational_boundary",
+      "before": "not in",
+      "after": "in",
+      "status": "KILLED",
+      "failing_test": "tests/test_modules.py::TestNamespaceRegistration::test_compute_namespace_registered"
+    },
+    {
+      "mutant_id": "validators-M008",
+      "file": "app/validators.py",
+      "line": 153,
+      "category": "relational_boundary",
+      "before": "in",
+      "after": "not in",
+      "status": "KILLED",
+      "failing_test": "tests/test_modules.py::TestGlobalErrorHandlers::test_403_error_via_unauthorized_role"
+    },
+    {
+      "mutant_id": "validators-M009",
+      "file": "app/validators.py",
+      "line": 154,
+      "category": "return_boolean",
+      "before": "True",
+      "after": "False",
+      "status": "KILLED",
+      "failing_test": "tests/test_functions.py::TestCheckRBACPermission::test_allowed_permissions[admin-create]"
+    },
+    {
+      "mutant_id": "validators-M010",
+      "file": "app/validators.py",
+      "line": 30,
+      "category": "relational_boundary",
+      "before": "<",
+      "after": "<=",
+      "status": "KILLED",
+      "failing_test": "tests/test_functions.py::TestValidateVMHostname::test_valid_hostnames[abc-abc]"
+    },
+    {
+      "mutant_id": "validators-M011",
+      "file": "app/validators.py",
+      "line": 30,
+      "category": "relational_boundary",
+      "before": ">",
+      "after": ">=",
+      "status": "KILLED",
+      "failing_test": "tests/test_functions.py::TestValidateVMHostname::test_valid_hostnames[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]"
+    },
+    {
+      "mutant_id": "validators-M012",
+      "file": "app/validators.py",
+      "line": 72,
+      "category": "boolean_logic",
+      "before": "or",
+      "after": "and",
+      "status": "KILLED",
+      "failing_test": "tests/test_functions.py::TestValidateCIDRBlock::test_invalid_cidrs[256.0.0.0/8-Invalid"
+    },
+    {
+      "mutant_id": "validators-M013",
+      "file": "app/validators.py",
+      "line": 75,
+      "category": "relational_boundary",
+      "before": "<",
+      "after": "<=",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestNetworkSecurityService::test_remove_rule_success"
+    },
+    {
+      "mutant_id": "validators-M014",
+      "file": "app/validators.py",
+      "line": 75,
+      "category": "relational_boundary",
+      "before": ">",
+      "after": ">=",
+      "status": "KILLED",
+      "failing_test": "tests/test_functions.py::TestValidateCIDRBlock::test_valid_cidrs[255.255.255.255/32]"
+    },
+    {
+      "mutant_id": "validators-M015",
+      "file": "app/validators.py",
+      "line": 99,
+      "category": "arithmetic_operator",
+      "before": "-",
+      "after": "+",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestQuotaManager::test_check_quota_within_limits"
+    },
+    {
+      "mutant_id": "validators-M016",
+      "file": "app/validators.py",
+      "line": 114,
+      "category": "arithmetic_operator",
+      "before": "+",
+      "after": "-",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestQuotaManager::test_check_quota_within_limits"
+    },
+    {
+      "mutant_id": "validators-M017",
+      "file": "app/validators.py",
+      "line": 116,
+      "category": "relational_boundary",
+      "before": ">",
+      "after": ">=",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestServiceBoundariesAndUpstreamFailures::test_quota_exact_upper_boundary_succeeds"
+    },
+    {
+      "mutant_id": "validators-M018",
+      "file": "app/validators.py",
+      "line": 72,
+      "category": "relational_boundary",
+      "before": "<",
+      "after": "<=",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestNetworkSecurityService::test_add_rule_success"
+    },
+    {
+      "mutant_id": "validators-M019",
+      "file": "app/validators.py",
+      "line": 72,
+      "category": "relational_boundary",
+      "before": ">",
+      "after": ">=",
+      "status": "KILLED",
+      "failing_test": "tests/test_functions.py::TestValidateCIDRBlock::test_valid_cidrs[255.255.255.255/32]"
+    },
+    {
+      "mutant_id": "validators-M020",
+      "file": "app/validators.py",
+      "line": 103,
+      "category": "boolean_logic",
+      "before": "or",
+      "after": "and",
+      "status": "KILLED",
+      "failing_test": "tests/test_functions.py::TestCalculateResourceQuotaUsage::test_negative_values_raises"
+    },
+    {
+      "mutant_id": "validators-M021",
+      "file": "app/validators.py",
+      "line": 103,
+      "category": "relational_boundary",
+      "before": "<",
+      "after": "<=",
+      "status": "KILLED",
+      "failing_test": "tests/test_classes_methods.py::TestQuotaManager::test_check_quota_within_limits"
+    }
+  ]
+}

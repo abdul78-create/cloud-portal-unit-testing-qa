@@ -1,0 +1,100 @@
+{
+  "scanned_files": [
+    {
+      "file": "app/__init__.py",
+      "lines": 83,
+      "missing_lines_from_coverage": 0,
+      "findings_count": 0
+    },
+    {
+      "file": "app/models.py",
+      "lines": 122,
+      "missing_lines_from_coverage": 0,
+      "findings_count": 0
+    },
+    {
+      "file": "app/resources.py",
+      "lines": 333,
+      "missing_lines_from_coverage": 0,
+      "findings_count": 0
+    },
+    {
+      "file": "app/services.py",
+      "lines": 506,
+      "missing_lines_from_coverage": 0,
+      "findings_count": 0
+    },
+    {
+      "file": "app/validators.py",
+      "lines": 186,
+      "missing_lines_from_coverage": 0,
+      "findings_count": 0
+    }
+  ],
+  "live_findings_count": 0,
+  "live_findings": [],
+  "benchmark_verification": {
+    "injected_patterns_detected": 5,
+    "findings": [
+      {
+        "file": "app/services_benchmark.py",
+        "symbol": "line_2",
+        "kind": "ConstantFalseBranch",
+        "start_line": 2,
+        "end_line": 3,
+        "static_reason": "Branch guarded by statically falsy constant condition",
+        "dynamic_uncovered": true,
+        "risk_score": 92,
+        "severity": "HIGH"
+      },
+      {
+        "file": "app/services_benchmark.py",
+        "symbol": "_legacy_billing_estimator",
+        "kind": "UnusedFunction",
+        "start_line": 6,
+        "end_line": 8,
+        "static_reason": "Top-level function '_legacy_billing_estimator' has zero static callers across codebase",
+        "dynamic_uncovered": true,
+        "risk_score": 98,
+        "severity": "HIGH"
+      },
+      {
+        "file": "app/services_benchmark.py",
+        "symbol": "_strict_validate_with_fallback",
+        "kind": "UnusedFunction",
+        "start_line": 10,
+        "end_line": 14,
+        "static_reason": "Top-level function '_strict_validate_with_fallback' has zero static callers across codebase",
+        "dynamic_uncovered": true,
+        "risk_score": 98,
+        "severity": "HIGH"
+      },
+      {
+        "file": "app/services_benchmark.py",
+        "symbol": "_strict_validate_with_fallback",
+        "kind": "PostReturnUnreachable",
+        "start_line": 14,
+        "end_line": 14,
+        "static_reason": "Statement unreachable after terminating statement at line 13",
+        "dynamic_uncovered": true,
+        "risk_score": 95,
+        "severity": "HIGH"
+      },
+      {
+        "file": "app/services_benchmark.py",
+        "symbol": "_deprecated_route_prefix_builder",
+        "kind": "UnusedFunction",
+        "start_line": 16,
+        "end_line": 17,
+        "static_reason": "Top-level function '_deprecated_route_prefix_builder' has zero static callers across codebase",
+        "dynamic_uncovered": true,
+        "risk_score": 98,
+        "severity": "HIGH"
+      }
+    ],
+    "pruned_valid_ast": true,
+    "lines_before": 17,
+    "lines_after": 5,
+    "unified_diff": "--- a/app/services_benchmark.py\n+++ b/app/services_benchmark.py\n@@ -1,17 +1,5 @@\n def active_helper(x: int) -> int:\n-    if False:\n-        return -999\n     return x + 1\n \n-def _legacy_billing_estimator(vcpus: int, ram_gb: int, hours: int) -> float:\n-    total = (vcpus * 0.05 + ram_gb * 0.01) * hours\n-    return round(total, 2)\n \n-def _strict_validate_with_fallback(value: str) -> str:\n-    if value.isupper():\n-        return value\n-    raise ValueError(\"Invalid\")\n-    return value.lower()\n \n-def _deprecated_route_prefix_builder(version: str, resource: str) -> str:\n-    return f\"/api/{version}/{resource}\"\n"
+  }
+}
